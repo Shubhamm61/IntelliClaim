@@ -1,0 +1,14 @@
+# API Configuration
+openai_api_key:
+
+# Paths
+raw_pdfs_path: "./data/raw_pdfs/"
+processed_texts_path: "./data/processed_texts/"
+vector_db_path: "./vector_db/"
+
+# Processing Settings
+chunk_size: 500
+chunk_overlap: 50
+
+# Removed the service_account_path as it's not needed for OpenAI
+# service_account_path: service_account.json

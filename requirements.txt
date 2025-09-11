@@ -1,0 +1,19 @@
+scikit-learn
+numpy
+pandas
+seaborn
+matplotlib
+joblib
+gunicorn
+xgboost
+flask
+PyPDF2
+langchain
+faiss-cpu
+pyyaml
+requests
+tqdm
+
+# New additions for Gemini API and embeddings
+google-generativeai
+sentence-transformers

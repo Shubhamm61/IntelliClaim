@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Insurance Claim Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1 class="main-title">🏥 Health Insurance Claim Predictor</h1>
+    <p class="subtitle">Fill in your details below and get an instant estimate of your claim.</p>
+
+    <form method="POST" class="form-card">
+      <!-- 👤 Personal Info -->
+      <div class="form-section">
+        <h2>👤 Personal Info</h2>
+
+        <label>Age</label>
+        <input type="number" name="age" value="{{ age or '' }}" min="18" max="100" required placeholder="Enter Age">
+
+        <label>Sex</label>
+        <select name="sex" required>
+          <option disabled selected>Select Gender</option>
+          <option value="Male" {% if sex=='Male' %}selected{% endif %}>👨 Male</option>
+          <option value="Female" {% if sex=='Female' %}selected{% endif %}>👩 Female</option>
+        </select>
+
+        <label>Weight (kg)</label>
+        <input type="number" step="0.1" name="weight" value="{{ weight or '' }}" required placeholder="e.g. 70.5">
+
+        <label>BMI</label>
+        <input type="number" step="0.1" name="bmi" value="{{ bmi or '' }}" required placeholder="e.g. 23.5">
+
+        <label>Dependents</label>
+        <input type="number" name="dependents" value="{{ dependents or '' }}" min="0" max="10" required>
+      </div>
+
+      <!-- 💉 Health Info -->
+      <div class="form-section">
+        <h2>💉 Health Details</h2>
+
+        <label>Hereditary Disease</label>
+        <select name="hereditary" required>
+          {% for d in disease_names %}
+          <option value="{{ d }}" {% if hereditary==d %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Blood Pressure</label>
+        <input type="number" name="bp" value="{{ bp or '' }}" required placeholder="e.g. 120">
+
+        <label>Diabetes</label>
+        <select name="diabetes" required>
+          <option value="Yes" {% if diabetes=='Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if diabetes=='No' %}selected{% endif %}>No</option>
+        </select>
+
+        <label>Smoker</label>
+        <select name="smoker" required>
+          <option value="Yes" {% if smoker=='Yes' %}selected{% endif %}>🚬 Yes</option>
+          <option value="No" {% if smoker=='No' %}selected{% endif %}>🚭 No</option>
+        </select>
+
+        <label>Regular Exercise</label>
+        <select name="regular_ex" required>
+          <option value="Yes" {% if regular_ex=='Yes' %}selected{% endif %}>💪 Yes</option>
+          <option value="No" {% if regular_ex=='No' %}selected{% endif %}>❌ No</option>
+        </select>
+      </div>
+
+      <!-- 🌍 Lifestyle -->
+      <div class="form-section">
+        <h2>🌍 Lifestyle</h2>
+
+        <label>City</label>
+        <select name="city" required>
+          {% for c in city_names %}
+          <option value="{{ c }}" {% if city==c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Job Title</label>
+        <select name="job" required>
+          {% for j in job_names %}
+          <option value="{{ j }}" {% if job==j %}selected{% endif %}>{{ j }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="submit-btn">
+        <button type="submit">🔮 Predict My Claim</button>
+      </div>
+    </form>
+
+    {% if result %}
+    <!-- Prediction Result -->
+    <div class="result-card" style="border-left: 10px solid {{ risk_color if risk_color else '#2196F3' }};">
+      <h2>💰 Estimated Claim: ₹ {{ estimated_claim }}</h2>
+      <p class="risk-text {{ risk_category|lower }}-color">⚠ Risk Category: {{ risk_category }}</p>
+    </div>
+
+    <!-- User Summary -->
+    <div class="summary-card">
+      <h2>📋 Your Details</h2>
+      <ul>
+        <li>👤 Age: <b>{{ age }}</b>, Sex: <b>{{ sex }}</b></li>
+        <li>⚖ Weight: <b>{{ weight }} kg</b>, BMI: <b>{{ bmi }}</b></li>
+        <li>👪 Dependents: <b>{{ dependents }}</b></li>
+        <li>💉 Disease: <b>{{ hereditary }}</b>, BP: <b>{{ bp }}</b></li>
+        <li>🍬 Diabetes: <b>{{ diabetes }}</b>, 🚬 Smoker: <b>{{ smoker }}</b></li>
+        <li>🏃 Exercise: <b>{{ regular_ex }}</b></li>
+        <li>🌍 City: <b>{{ city }}</b>, 💼 Job: <b>{{ job }}</b></li>
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
