@@ -6,24 +6,28 @@ import perplexity_evaluator as pe
 # Load your trained model
 model = joblib.load('model.pkl')
 
-city_names = ['NewYork', 'Boston', 'Phildelphia', 'Pittsburg', 'Buffalo',
-    'AtlanticCity', 'Portland', 'Cambridge', 'Hartford', 'Springfield',
-    'Syracuse', 'Baltimore', 'York', 'Trenton', 'Warwick',
-    'WashingtonDC', 'Providence', 'Harrisburg', 'Newport', 'Stamford',
-    'Worcester', 'Atlanta', 'Brimingham', 'Charleston', 'Charlotte',
-    'Louisville', 'Memphis', 'Nashville', 'NewOrleans', 'Raleigh',
-    'Houston', 'Georgia', 'Oklahoma', 'Orlando', 'Macon', 'Huntsville',
-    'Knoxville', 'Florence', 'Miami', 'Tampa', 'PanamaCity',
-    'Kingsport', 'Marshall', 'Mandan', 'Waterloo', 'IowaCity',
-    'Columbia', 'Indianapolis', 'Cincinnati', 'Bloomington', 'Salina',
-    'KanasCity', 'Brookings', 'Minot', 'Chicago', 'Lincoln',
-    'FallsCity', 'GrandForks', 'Fargo', 'Cleveland', 'Canton',
-    'Columbus', 'Rochester', 'Minneapolis', 'JeffersonCity',
-    'Escabana', 'Youngstown', 'SantaRosa', 'Eureka', 'SanFrancisco',
-    'SanJose', 'LosAngeles', 'Oxnard', 'SanDeigo', 'Oceanside',
-    'Carlsbad', 'Montrose', 'Prescott', 'Fresno', 'Reno', 'LasVegas',
-    'Tucson', 'SanLuis', 'Denver', 'Kingman', 'Bakersfield',
-    'Mexicali', 'SilverCity', 'Pheonix', 'SantaFe', 'Lovelock']
+city_names = [
+    'Mumbai', 'Delhi', 'Kolkata', 'Chennai', 'Bengaluru',
+    'Hyderabad', 'Pune', 'Ahmedabad', 'Jaipur', 'Surat',
+    'Lucknow', 'Kanpur', 'Nagpur', 'Indore', 'Bhopal',
+    'Patna', 'Vadodara', 'Rajkot', 'Ludhiana', 'Amritsar',
+    'Agra', 'Varanasi', 'Nashik', 'Coimbatore', 'Madurai',
+    'Tiruchirappalli', 'Mysuru', 'Vijayawada', 'Visakhapatnam', 'Guwahati',
+    'Ranchi', 'Jamshedpur', 'Raipur', 'Bhubaneswar', 'Cuttack', 
+    'Dehradun', 'Chandigarh', 'Shimla', 'Haridwar', 'Rishikesh',
+    'Srinagar', 'Jammu', 'Leh', 'Kargil', 'Panaji',
+    'Margao', 'Puducherry', 'Aizawl', 'Imphal', 'Shillong',
+    'Gangtok', 'Kohima', 'Itanagar', 'Thiruvananthapuram', 'Kochi',
+    'Kozhikode', 'Alappuzha', 'Thrissur', 'Gwalior', 'Jabalpur',
+    'Udaipur', 'Ajmer', 'Jodhpur', 'Bikaner', 'Alwar',
+    'Meerut', 'Ghaziabad', 'Noida', 'Gurugram', 'Faridabad',
+    'Panipat', 'Hisar', 'Ambala', 'Rohtak', 'Sonipat',
+    'Moradabad', 'Bareilly', 'Muzaffarpur', 'Dhanbad', 'Haldwani',
+    'Bilaspur', 'Silvassa', 'Daman', 'Kavaratti', 'Agartala',
+    'PortBlair', 'Tirupati', 'Warangal', 'Nellore', 'Karimnagar',
+    'Anantapur', 'Belagavi', 'Hubballi', 'Mangaluru', 'Davangere'
+]
+
 cities = dict(zip(city_names, [55, 5, 63, 64, 8, 1, 65, 9, 29, 79, 81, 3,
     89, 83, 85, 86, 67, 28, 56, 80, 88, 0, 6, 12,
     13, 42, 47, 53, 54, 68, 30, 26, 58, 59, 44, 31,
@@ -109,7 +113,7 @@ with st.form("insurance_form"):
     with col2:
         st.subheader("🌍 Lifestyle & Location")
         smoker = st.selectbox("🚬 Smoker", ["No", "Yes"])
-        smoker_val = 1 if smoker == "Yes" else 0
+        smoker_val = 1 if smoker == "No" else 0
         city = st.selectbox("🏙️ City", city_names)
         city_val = cities[city]
         bp = st.slider("🩺 Blood Pressure", 0, 122, 75)
@@ -133,7 +137,7 @@ if submitted:
     estimated_claim = round(prediction * 15603.83, 2)
 
     threshold = 10000
-    risk_category = "Low Risk" if estimated_claim < threshold else "High Risk"
+    risk_category = "High Risk" if estimated_claim < threshold else "Low Risk"
     risk_color = "#27ae60" if risk_category == "Low Risk" else "#c0392b"
 
     st.markdown(f"""

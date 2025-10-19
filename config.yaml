@@ -1,6 +1,5 @@
 # API Configuration
-openai_api_key:
-
+openai_api_key: ""
 # Paths
 raw_pdfs_path: "./data/raw_pdfs/"
 processed_texts_path: "./data/processed_texts/"

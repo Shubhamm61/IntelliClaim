@@ -17,3 +17,31 @@ tqdm
 # New additions for Gemini API and embeddings
 google-generativeai
 sentence-transformers
+
+
+# Application Interface and Deployment
+streamlit
+joblib
+pandas
+
+# Machine Learning Models and Data Handling
+numpy
+scikit-learn
+seaborn
+matplotlib
+
+# RAG Pipeline Core Components
+openai
+sentence-transformers
+faiss-cpu
+
+# Utilities and File Handling
+pyyaml
+requests
+tqdm
+PyPDF2
+
+# Removed: gunicorn, flask (replaced by Streamlit)
+# Removed: xgboost (replaced by Random Forest/standard scikit-learn ensemble)
+# Removed: langchain (not strictly necessary with manual RAG implementation)
+# Removed: google-generativeai (replaced by openai)
